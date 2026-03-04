@@ -1,0 +1,82 @@
+spring:
+  data:
+    redis:
+      host: europe-north1-001.proxy.sevalla.app
+      port: 30934
+      password: oujqffyznhcq
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+        server:
+          webflux:
+            discovery:
+              locator:
+                enabled: true
+            routes:
+                - id: auth_public
+                  uri: lb://authentication-service
+                  predicates:
+                    - Path=/auth/login, /auth/signup
+                  filters:
+                    - name: RequestRateLimiter
+                      args:
+                        redis-rate-limiter.replenishRate: 1
+                        redis-rate-limiter.burstCapacity: 3
+                        key-resolver: "#{@ipKeyResolver}"
+                - id: auth_protected
+                  uri: lb://authentication-service
+                  predicates:
+                    - Path=/auth/check-token, /auth/refresh-token, /auth/devices/**
+                  filters:
+                    - name: RequestRateLimiter
+                      args:
+                        redis-rate-limiter.replenishRate: 3
+                        redis-rate-limiter.burstCapacity: 5
+                        key-resolver: "#{@userKeyResolver}"
+                - id: profile
+                  uri: lb://profile-service
+                  predicates:
+                    - Path=/profile/**
+                  filters:
+                    - name: RequestRateLimiter
+                      args:
+                        redis-rate-limiter.replenishRate: 3
+                        redis-rate-limiter.burstCapacity: 5
+                        key-resolver: "#{@userKeyResolver}"
+                - id: expensive
+                  uri: lb://expensive-service
+                  predicates:
+                    - Path=/expensive-categories/**, /expensives/**
+                  filters:
+                    - name: RequestRateLimiter
+                      args:
+                        redis-rate-limiter.replenishRate: 3
+                        redis-rate-limiter.burstCapacity: 5
+                        key-resolver: "#{@userKeyResolver}"
+                - id: chat
+                  uri: lb://chat-service
+                  predicates:
+                    - Path=/chats/**
+                  filters:
+                    - name: RequestRateLimiter
+                      args:
+                        redis-rate-limiter.replenishRate: 3
+                        redis-rate-limiter.burstCapacity: 5
+                        key-resolver: "#{@userKeyResolver}"
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://100.124.97.70:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+server:
+  port: 8080
+  http2:
+    enabled: true
+
+jwt:
+  secret: 1V0UqQy1iDfCX9iiR3PStGtyLPNy138O1V0UqQy1iDfCX9iiR3PStGtyLPNy138O

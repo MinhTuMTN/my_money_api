@@ -1,0 +1,46 @@
+spring:
+  devtools:
+    livereload:
+      enabled: false
+    restart:
+      enabled: false
+  application:
+    name: profile-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/my_money
+    username: postgres
+    password: MinhTu
+#    url: jdbc:postgresql://asia-southeast1-001.proxy.sevalla.app:30918/my-money
+#    username: minhtumtn
+#    password: MinhTu@3005
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: false
+
+# Cấu hình Eureka với cổng gRPC
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    metadata-map:
+      grpc-port: 9003
+
+jwt:
+  secret: 1V0UqQy1iDfCX9iiR3PStGtyLPNy138O1V0UqQy1iDfCX9iiR3PStGtyLPNy138O
+
+server:
+  port: 7003
+
+
+
+grpc:
+  server:
+    port: 9003
+  

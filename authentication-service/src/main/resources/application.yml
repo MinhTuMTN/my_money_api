@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: authentication-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/my_money
+    username: postgres
+    password: MinhTu
+#    url: jdbc:postgresql://asia-southeast1-001.proxy.sevalla.app:30918/my-money
+#    username: minhtumtn
+#    password: MinhTu@3005
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: false
+  data:
+    redis:
+      host: europe-north1-001.proxy.sevalla.app
+      port: 30934
+      password: oujqffyznhcq
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://20.194.32.60:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+jwt:
+  secret: 1V0UqQy1iDfCX9iiR3PStGtyLPNy138O1V0UqQy1iDfCX9iiR3PStGtyLPNy138O
+
+server:
+  port: 7001
+
