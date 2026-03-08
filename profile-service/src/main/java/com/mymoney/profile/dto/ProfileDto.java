@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ProfileDto {
-    
+
     private String userId;
     private String firstName;
     private String lastName;
@@ -20,4 +20,5 @@ public class ProfileDto {
     private String phoneNumber;
     private Gender gender;
     private Date dateOfBirth;
+    private String avatarUrl;
 }

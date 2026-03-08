@@ -22,7 +22,7 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Profile extends BaseEntity {
-    
+
     @Id
     private String userId;
 
@@ -35,4 +35,6 @@ public class Profile extends BaseEntity {
     private Gender gender;
 
     private Date dateOfBirth;
+
+    private String avatarUrl;
 }

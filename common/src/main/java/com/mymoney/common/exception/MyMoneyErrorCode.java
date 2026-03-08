@@ -1,7 +1,7 @@
 package com.mymoney.common.exception;
 
 public enum MyMoneyErrorCode {
-    
+
     USER_NOT_FOUND("USER_NOT_FOUND", "User not found"),
     INVALID_CREDENTIALS("INVALID_CREDENTIALS", "Invalid email or password"),
     USER_ALREADY_EXISTS("USER_ALREADY_EXISTS", "User already exists"),
@@ -11,6 +11,7 @@ public enum MyMoneyErrorCode {
     PROFILE_NOT_FOUND("PROFILE_NOT_FOUND", "Profile not found for the given user ID"),
     EXPENSIVE_CATEGORY_NOT_FOUND("EXPENSIVE_CATEGORY_NOT_FOUND", "Expensive category not found"),
     EXPENSIVE_NOT_FOUND("EXPENSIVE_NOT_FOUND", "Expensive not found"),
+    CLOUDINARY_ERROR("CLOUDINARY_ERROR", "Cloudinary error"),
     INTERNAL_SERVER_ERROR("INTERNAL_SERVER_ERROR", "Internal server error");
 
     private final String code;

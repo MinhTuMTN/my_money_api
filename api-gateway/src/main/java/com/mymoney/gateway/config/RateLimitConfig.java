@@ -30,7 +30,7 @@ public class RateLimitConfig {
             if (authHeader != null && authHeader.startsWith("Bearer ")) {
                 String token = authHeader.substring(7);
                 try {
-                    SignedJWT signedJWT = SignedJWT.parse(token);
+                    SignedJWT signedJWT = jwtProvider.verifyToken(token);
                     return Mono.just(signedJWT.getJWTClaimsSet().getSubject());
                 } catch (Exception e) {
                     // Fallback to IP if token parsing fails
