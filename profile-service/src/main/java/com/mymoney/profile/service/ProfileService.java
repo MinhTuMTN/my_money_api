@@ -8,6 +8,7 @@ import com.cloudinary.utils.ObjectUtils;
 
 import org.springframework.stereotype.Service;
 
+import com.mymoney.common.constant.Currency;
 import com.mymoney.common.exception.MyMoneyErrorCode;
 import com.mymoney.common.exception.MyMoneyException;
 import com.mymoney.profile.dto.ProfileDto;
@@ -36,6 +37,7 @@ public class ProfileService {
     @Transactional(rollbackOn = Exception.class)
     public ProfileDto createProfile(ProfileDto profileDto) {
         Profile profile = profileMapper.toProfile(profileDto);
+        profile.setCurrency(Currency.VND);
 
         // Save the profile entity
         Profile savedProfile = profileRepository.save(profile);

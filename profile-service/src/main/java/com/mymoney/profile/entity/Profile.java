@@ -2,6 +2,7 @@ package com.mymoney.profile.entity;
 
 import java.util.Date;
 
+import com.mymoney.common.constant.Currency;
 import com.mymoney.common.constant.Gender;
 import com.mymoney.common.entity.BaseEntity;
 
@@ -37,4 +38,7 @@ public class Profile extends BaseEntity {
     private Date dateOfBirth;
 
     private String avatarUrl;
+
+    @Enumerated(EnumType.STRING)
+    private Currency currency;
 }
